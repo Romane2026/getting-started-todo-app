@@ -14,8 +14,15 @@ function init() {
         db = new sqlite3.Database(location, (err) => {
             if (err) return rej(err);
 
-            if (process.env.NODE_ENV !== 'test')
-                console.log(`Using sqlite database at ${location}`);
+            if (process.env.NODE_ENV !== 'test') {
+    console.log(JSON.stringify({
+        timestamp: new Date().toISOString(),
+        level: 'info',
+        message: 'sqlite_database_initialized',
+        location: location,
+        trace_id: null,
+    }));
+}
 
             db.run(
                 'CREATE TABLE IF NOT EXISTS todo_items (id varchar(36), name varchar(255), completed boolean)',
