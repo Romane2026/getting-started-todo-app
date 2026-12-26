@@ -43,7 +43,13 @@ async function init() {
             (err) => {
                 if (err) return rej(err);
 
-                console.log(`Connected to mysql db at host ${HOST}`);
+                console.log(JSON.stringify({
+    timestamp: new Date().toISOString(),
+    level: 'info',
+    message: 'mysql_database_connected',
+    host: HOST,
+    trace_id: null,
+}));
                 acc();
             },
         );
