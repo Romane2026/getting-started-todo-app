@@ -18,7 +18,6 @@ const {
     httpErrorsTotal,
 } = require('./metrics');
 
-app.use(express.json());
 
 // Middleware de logs et de mesure des requêtes
 app.use((req, res, next) => {
@@ -92,6 +91,8 @@ app.use((req, res, next) => {
 
     next();
 });
+
+app.use(express.json());
 
 app.use(express.static(__dirname + '/static'));
 
